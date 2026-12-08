@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokédex — O Livro</title>
+  <link rel="preconnect" href="https://pokeapi.co" />
+  <link rel="preconnect" href="https://raw.githubusercontent.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="toolbar">
+    <div class="brand">📖 Pokédex <span>— O Livro</span></div>
+    <form class="search" id="searchForm" autocomplete="off">
+      <input id="searchInput" list="pokeList" placeholder="Buscar Pokémon (nome ou nº)…" aria-label="Buscar Pokémon" />
+      <datalist id="pokeList"></datalist>
+      <button type="submit">Ir</button>
+    </form>
+    <div class="nav">
+      <button id="btnFirst" title="Capa (Home)">⏮</button>
+      <button id="btnPrev" title="Página anterior (←)">◀</button>
+      <span id="pageInfo">—</span>
+      <button id="btnNext" title="Próxima página (→)">▶</button>
+      <button id="btnToc" title="Sumário">☰</button>
+      <button id="btnSound" title="Som de folhear">🔊</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <div id="loader" class="loader">
+      <div class="pokeball"></div>
+      <p id="loaderText">Abrindo o livro…</p>
+    </div>
+
+    <div id="bookWrap" class="book-wrap hidden">
+      <div id="book" class="book">
+        <div class="page left" id="pageLeft"></div>
+        <div class="page right" id="pageRight"></div>
+      </div>
+      <nav id="tabs" class="tabs" aria-label="Temporadas"></nav>
+    </div>
+  </main>
+
+  <p class="hint">Clique nas páginas, use ← → no teclado ou deslize no celular para folhear. Dados: <a href="https://pokeapi.co/" target="_blank" rel="noopener">PokeAPI</a>. Projeto de fã sem vínculo com a Nintendo ou a The Pokémon Company.</p>
+
+  <script src="app.js"></script>
+</body>
+</html>
